@@ -1,0 +1,20 @@
+{
+  "commands": {
+    "check": ["python3 -m unittest discover -s tests/playbook -t . -q"],
+    "fast": []
+  },
+  "overnight": {
+    "max_budget_usd": 5,
+    "max_turns": 60,
+    "permission_mode": "auto",
+    "model": "sonnet"
+  },
+  "notify": {
+    "ntfy_server": "https://ntfy.sh",
+    "ntfy_topic_env": "PLAYBOOK_NTFY_TOPIC"
+  },
+  "limits": {
+    "state_md_lines": 60,
+    "agents_md_lines": 80
+  }
+}

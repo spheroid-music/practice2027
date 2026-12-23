@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+# Stop hook: blocks stopping while checks fail, only when PLAYBOOK_UNATTENDED=1.
+# Usage: scripts/stop-gate (reads a Stop hook event on stdin)
+# Logic lives in scripts/playbook/stop_gate.py (Python 3 standard library).
+set -euo pipefail
+here="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+PYTHONPATH="$here${PYTHONPATH:+:$PYTHONPATH}" exec python3 -m playbook.stop_gate "$@"

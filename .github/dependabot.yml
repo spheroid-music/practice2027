@@ -1,0 +1,11 @@
+# Weekly grouped update PRs. Add an entry for your stack's package manager
+# (npm, pip, cargo...) once you have one; see docs/how-to/setup.md.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      actions:
+        patterns: ["*"]

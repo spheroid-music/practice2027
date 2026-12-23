@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+# Launch a guarded unattended Claude run in its own worktree.
+# Usage: scripts/overnight ["goal"] [--goal-file F] [--budget USD] [--turns N] [--dry-run]
+# Logic lives in scripts/playbook/overnight.py (Python 3 standard library).
+set -euo pipefail
+here="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+PYTHONPATH="$here${PYTHONPATH:+:$PYTHONPATH}" exec python3 -m playbook.overnight "$@"

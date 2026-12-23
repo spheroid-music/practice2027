@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+# Desktop (notify-send) and phone (ntfy) notification.
+# Usage: scripts/notify TITLE MESSAGE [--priority low|default|high] | --hook
+# Logic lives in scripts/playbook/notify.py (Python 3 standard library).
+set -euo pipefail
+here="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+PYTHONPATH="$here${PYTHONPATH:+:$PYTHONPATH}" exec python3 -m playbook.notify "$@"

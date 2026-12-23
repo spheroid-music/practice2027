@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+# Create the next numbered decision record and refresh the index.
+# Usage: scripts/new-adr "Title" [--supersedes NNNN]
+# Logic lives in scripts/playbook/new_adr.py (Python 3 standard library).
+set -euo pipefail
+here="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+PYTHONPATH="$here${PYTHONPATH:+:$PYTHONPATH}" exec python3 -m playbook.new_adr "$@"

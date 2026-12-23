@@ -1,0 +1,27 @@
+# Secrets: never commit
+.env
+.env.*
+!.env.example
+secrets/
+
+# Claude Code: personal and machine-local
+.claude/settings.local.json
+.claude/state/
+CLAUDE.local.md
+
+# Review scratch (diffs and round files written by /playbook:review)
+.review/
+
+# OS and editor
+.DS_Store
+*.swp
+*~
+.idea/
+.vscode/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Add your stack's build output below

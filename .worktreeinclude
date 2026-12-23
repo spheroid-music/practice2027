@@ -1,0 +1,2 @@
+# Gitignored files to copy into new worktrees (claude -w, /batch). One pattern per line.
+.env

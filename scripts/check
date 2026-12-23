@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+# The one gate: run by the pre-commit hook, CI, and the unattended Stop hook.
+# Usage: scripts/check [--fast] [--fix] [--quiet]
+# Logic lives in scripts/playbook/check.py (Python 3 standard library).
+set -euo pipefail
+here="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+PYTHONPATH="$here${PYTHONPATH:+:$PYTHONPATH}" exec python3 -m playbook.check "$@"

@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+# Short project status; the SessionStart hook prints it into Claude's context.
+# Usage: scripts/status 
+# Logic lives in scripts/playbook/status.py (Python 3 standard library).
+set -euo pipefail
+here="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+PYTHONPATH="$here${PYTHONPATH:+:$PYTHONPATH}" exec python3 -m playbook.status "$@"

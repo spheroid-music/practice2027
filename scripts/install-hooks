@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+# Point git at the version-controlled hooks in .githooks/ (run once per clone).
+# Usage: scripts/install-hooks
+set -euo pipefail
+cd "$(dirname "${BASH_SOURCE[0]}")/.."
+git config core.hooksPath .githooks
+chmod +x .githooks/* scripts/*
+echo "git hooks enabled: pre-commit runs 'scripts/check --fast', pre-push runs 'scripts/check'"
